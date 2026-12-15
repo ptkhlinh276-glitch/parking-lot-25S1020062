@@ -25,9 +25,17 @@ def xem_bai_xe():
     return SUC_CHUA - len(bai_xe) 
  
  
-def lay_xe(bien_so, gio_ra): 
-    pass 
- 
+def lay_xe(bien_so, gio_ra):
+    for i, xe in enumerate(bai_xe):
+        if xe["bien_so"] == bien_so:
+            if gio_ra < xe["gio_vao"]:
+                return -1
+            so_gio = gio_ra - xe["gio_vao"]
+            gio_them = so_gio - 2 if so_gio > 2 else 0
+            phi = GIA_CO_BAN[xe["loai"]] + gio_them * PHI_MOI_GIO
+            bai_xe.pop(i)
+            return phi
+    return -1
  
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
