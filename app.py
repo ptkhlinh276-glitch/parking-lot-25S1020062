@@ -31,9 +31,7 @@ def lay_xe(bien_so, gio_ra):
  
 if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
-    print("Gửi xe máy 75F1-12345:", gui_xe("75F1-12345", "xe_may", 8))    # True
-    print("Gửi trùng biển số:", gui_xe("75F1-12345", "xe_may", 9))        # False
-    print("Gửi loại không hợp lệ:", gui_xe("75B-11111", "xe_dap", 9))     # False
-    print("Gửi ô tô 75A-67890:", gui_xe("75A-67890", "o_to", 9))          # True
-    print("Gửi xe thứ 3:", gui_xe("75F1-99999", "xe_may", 10))            # True
-    print("Gửi khi bãi đầy:", gui_xe("75F1-88888", "xe_may", 11))         # False
+    gui_xe("75F1-12345", "xe_may", 8)
+    gui_xe("75A-67890", "o_to", 9)
+    cho_trong = xem_bai_xe()
+    print("Số chỗ còn trống:", cho_trong)  # 1
