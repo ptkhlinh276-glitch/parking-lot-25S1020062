@@ -41,5 +41,12 @@ if __name__ == "__main__":
     print("Quản lý nhà gửi xe")
     gui_xe("75F1-12345", "xe_may", 8)
     gui_xe("75A-67890", "o_to", 9)
-    cho_trong = xem_bai_xe()
-    print("Số chỗ còn trống:", cho_trong)  # 1
+    gui_xe("75F1-99999", "xe_may", 10)
+    print("Chỗ trống ban đầu:", xem_bai_xe())  # 0
+
+    print("Lấy xe máy (4 giờ -> 3000 + 2*3000):", lay_xe("75F1-12345", 12))  # 9000
+    print("Lấy ô tô (2 giờ đầu):", lay_xe("75A-67890", 11))                  # 20000
+    print("Lấy xe giờ ra < giờ vào:", lay_xe("75F1-99999", 9))               # -1
+    print("Lấy xe không có trong bãi:", lay_xe("75X-00000", 12))             # -1
+    print("Chỗ trống sau khi lấy 2 xe:", xem_bai_xe())                       # 2
+    print("Gửi thêm xe mới:", gui_xe("75F1-88888", "xe_may", 13))            # True
